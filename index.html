@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yifan Wang | Computer Science &amp; Distributed Systems</title>
+  <meta name="description" content="Personal technical portfolio of Yifan Wang, Computer Science and Distributed Systems student at Xi'an Jiaotong-Liverpool University (XJTLU)." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary Navigation">
+      <a class="brand" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Yifan Wang</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Tech Stack</a>
+        <a href="#contact">Contact</a>
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle dark or light theme">
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+          <span id="theme-label">Dark</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <div class="hero-badge">XJTLU &bull; Computer Science &amp; Distributed Systems</div>
+      <h1>Building Reliable Networks &amp; Scalable Data Systems.</h1>
+      <p class="hero-lead">
+        Hi, I am <strong>Yifan Wang</strong>, an undergraduate student at
+        <strong>Xi&rsquo;an Jiaotong-Liverpool University (XJTLU)</strong> focusing on
+        distributed computing, computer networks, big data pipelines, and applied machine learning.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">Explore Projects</a>
+        <a class="btn btn-secondary" href="#skills">Technical Stack</a>
+      </div>
+      <div class="hero-metrics" aria-label="Key Highlights">
+        <div class="metric-card">
+          <span class="metric-value">4-Node</span>
+          <span class="metric-label">ARM64 Hadoop &amp; Spark Cluster</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-value">TCP / UDP</span>
+          <span class="metric-label">Real-Time Socket Streaming</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-value">0.930 AUC</span>
+          <span class="metric-label">Distributed Spark MLlib Pipeline</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section container">
+      <h2 class="section-title">About Me</h2>
+      <div class="about-grid">
+        <div class="card">
+          <h3>Academic Focus</h3>
+          <p>
+            My coursework and engineering experiments center on understanding how distributed
+            systems behave under real-world resource and network constraints&mdash;from packet-level
+            TCP/UDP transport trade-offs and DNS/TLS handshakes to YARN scheduling, HDFS data
+            locality, and in-memory DAG execution in Apache Spark.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Engineering Philosophy</h3>
+          <p>
+            I value reproducible experiments, empirical measurement over guesswork, and clean,
+            well-documented systems code. Every project listed below is benchmarked on real Linux
+            environments with verifiable telemetry and automated tests.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section container">
+      <div class="section-header">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="filter-group" role="group" aria-label="Filter projects by domain">
+          <button class="filter-btn active" data-filter="all" type="button">All</button>
+          <button class="filter-btn" data-filter="networking" type="button">Networking</button>
+          <button class="filter-btn" data-filter="bigdata" type="button">Big Data</button>
+          <button class="filter-btn" data-filter="ml" type="button">Machine Learning</button>
+        </div>
+      </div>
+
+      <div class="project-grid" id="project-grid">
+        <article class="card project-card" data-category="networking">
+          <div class="project-meta">Networking &bull; Python Sockets</div>
+          <h3>TCP vs. UDP Real-Time Video Streaming</h3>
+          <p>
+            Implemented dual-protocol video streaming with OpenCV JPEG encoding: length-prefixed
+            TCP framing and custom MTU-safe (&le;1,400 B) UDP fragmentation with stale-frame
+            eviction, evaluated with Wireshark and Linux <code>tc netem</code> loss/delay emulation.
+          </p>
+          <ul class="tag-list">
+            <li>Python 3</li>
+            <li>OpenCV</li>
+            <li>TCP/UDP</li>
+            <li>Wireshark</li>
+          </ul>
+        </article>
+
+        <article class="card project-card" data-category="bigdata">
+          <div class="project-meta">Distributed Systems &bull; 4-Node Cluster</div>
+          <h3>Hadoop MapReduce vs. Apache Spark Benchmark</h3>
+          <p>
+            Engineered an identical distributed WordCount benchmark over an 80.6 MiB Project
+            Gutenberg corpus on HDFS, comparing YARN Hadoop Streaming (with Combiner optimization)
+            against Spark Standalone RDD pipelines with 100% vocabulary parity verification.
+          </p>
+          <ul class="tag-list">
+            <li>Hadoop 3.5</li>
+            <li>Spark 3.5</li>
+            <li>HDFS &amp; YARN</li>
+            <li>PySpark</li>
+          </ul>
+        </article>
+
+        <article class="card project-card" data-category="ml">
+          <div class="project-meta">Scalable ML &bull; Spark MLlib</div>
+          <h3>Bank Marketing Subscription Prediction</h3>
+          <p>
+            Built a leakage-free Spark MLlib Pipeline on the UCI Bank Marketing dataset (45,211
+            records), comparing Logistic Regression against a 3-fold cross-validated GBTClassifier
+            on imbalanced classes with ROC-AUC, PR-AUC, and feature importance analysis.
+          </p>
+          <ul class="tag-list">
+            <li>Spark MLlib</li>
+            <li>GBTClassifier</li>
+            <li>CrossValidator</li>
+            <li>Matplotlib</li>
+          </ul>
+        </article>
+
+        <article class="card project-card" data-category="bigdata">
+          <div class="project-meta">Core Algorithms &bull; Pure Stdlib</div>
+          <h3>Zero-Dependency Python MapReduce Engine</h3>
+          <p>
+            Designed a pure Python standard-library MapReduce framework using
+            <code>multiprocessing.Pool</code> for parallel multi-file mapping, explicit key-sorted
+            Shuffle &amp; Sort grouping, Reduce aggregation, and full <code>unittest</code> coverage.
+          </p>
+          <ul class="tag-list">
+            <li>Python Stdlib</li>
+            <li>Multiprocessing</li>
+            <li>MapReduce</li>
+            <li>Unittest</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" class="section container">
+      <h2 class="section-title">Technical Stack</h2>
+      <div class="skills-grid">
+        <div class="card">
+          <h3>Programming Languages</h3>
+          <ul class="tag-list">
+            <li>Python</li>
+            <li>Java</li>
+            <li>Bash / Shell</li>
+            <li>HTML5 &amp; CSS3</li>
+            <li>JavaScript</li>
+            <li>SQL</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Distributed &amp; Big Data</h3>
+          <ul class="tag-list">
+            <li>Apache Hadoop (HDFS / YARN)</li>
+            <li>Apache Spark &amp; PySpark</li>
+            <li>Spark MLlib</li>
+            <li>MapReduce Streaming</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Networking &amp; Systems</h3>
+          <ul class="tag-list">
+            <li>TCP/IP &amp; Socket Programming</li>
+            <li>Wireshark &amp; TShark</li>
+            <li>DNS / TLS / HTTPS Analysis</li>
+            <li>Linux Ubuntu ARM64 &amp; tc netem</li>
+            <li>Git &amp; GitHub Pages</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section container">
+      <div class="card contact-card">
+        <div>
+          <h2 class="section-title">Get in Touch</h2>
+          <p>
+            Interested in distributed systems, computer networking, or collaborative coursework
+            projects? Feel free to connect via GitHub or university email.
+          </p>
+        </div>
+        <div class="contact-links">
+          <a class="btn btn-primary" href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+          <a class="btn btn-secondary" href="mailto:yifan.wang@example.edu">Email Me</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; <span id="year"></span> Yifan Wang &bull; Hosted on GitHub Pages</span>
+      <span id="page-status" class="footer-status">Static HTML/CSS/JS &bull; Zero External Dependencies</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
